@@ -36,7 +36,7 @@ export default async function parseScrapedData(
       receive !== null &&
       Boolean(receive.length) &&
       (supportedCodecs as ReadonlyArray<string>).includes(receive)
-        ? (send?.split(', ') as Array<typeof supportedCodecs[number]> ?? null)
+        ? (receive?.split(', ') as Array<typeof supportedCodecs[number]> ?? null)
         : null;
 
     return [
