@@ -1,0 +1,17 @@
+allowBuilds:
+  esbuild: true # vite
+  lightningcss: true # vite css
+
+minimumReleaseAge: 10080 # 7 days
+minimumReleaseAgeExcludePrune: true # drop exclusions the lockfile no longer resolves
+trustPolicyExcludePrune: true # same for trustPolicyExclude
+blockExoticSubdeps: true # no git branch as package url
+
+supportedArchitectures:
+  cpu:
+    - arm64
+    - x64
+  os:
+    - darwin
+    - linux
+    - win32

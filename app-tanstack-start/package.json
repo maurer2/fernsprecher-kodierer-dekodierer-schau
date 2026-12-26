@@ -1,0 +1,38 @@
+{
+  "name": "app-start",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#*": [
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate-routes": "tsr generate",
+    "typecheck": "tsrs -b --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.170.0",
+    "@tanstack/react-start": "^1.168.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tanstack/router-cli": "^1.167.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "@vitejs/plugin-react": "^6.0.1",
+    "oxc-transform-react": ">=0.152.0 <0.157.0",
+    "tsrs": "^7.1.0",
+    "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "vite": "^8.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
