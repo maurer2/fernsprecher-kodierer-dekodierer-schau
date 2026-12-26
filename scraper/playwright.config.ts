@@ -1,7 +1,9 @@
 import type { PlaywrightTestConfig } from '@playwright/test';
 import { devices } from '@playwright/test';
 
-require('dotenv').config();
+import dotenv from 'dotenv';
+
+dotenv.config({ quiet: true });
 
 const config: PlaywrightTestConfig = {
   testDir: './tests',

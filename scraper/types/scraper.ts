@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { callListSchema } from '../schema/callList';
+import type { z } from 'zod';
+import type { callListSchema } from '../schema/callList.ts';
 
 export type CallListSchemaStringified = {
   dateTime: string | null;

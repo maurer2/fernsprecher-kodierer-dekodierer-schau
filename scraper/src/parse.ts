@@ -1,7 +1,7 @@
-import dayjs from 'dayjs'
-import customParseFormat from 'dayjs/plugin/customParseFormat';
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat.js';
 
-import { CallListSchemaStringified, CallListSchema } from '../types/scraper';
+import type { CallListSchemaStringified, CallListSchema } from '../types/scraper.ts';
 
 dayjs.extend(customParseFormat);
 

@@ -1,10 +1,10 @@
 import dotenv from 'dotenv';
 
-import scrapePage from './scrape';
-import parsePageData from './parse';
-import dumpJSON from './dump';
+import scrapePage from './scrape.ts';
+import parsePageData from './parse.ts';
+import dumpJSON from './dump.ts';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 (async () => {
   const password = process.env.PASSWORD;
@@ -16,9 +16,6 @@ dotenv.config();
 
   try {
     const pageDataStringified = await scrapePage(url, password);
-    if (pageDataStringified instanceof Error) {
-      throw new Error(pageDataStringified.message);
-    }
 
     const parsedValues = await parsePageData(pageDataStringified);
     if (parsedValues instanceof Error) {
@@ -32,11 +29,7 @@ dotenv.config();
 
     process.exit(0);
   } catch (error) {
-    if (error instanceof Error) {
-      console.log(error.message);
-    } else {
-      console.log('An error has occurred');
-    }
+    console.error(error);
     process.exit(1);
   }
 })();
