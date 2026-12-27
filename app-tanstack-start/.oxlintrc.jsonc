@@ -14,6 +14,7 @@
     // "nextjs",
     // "node"
   ],
+  "jsPlugins": ["eslint-plugin-zod"],
   "options": {
     "typeAware": true,
     "reportUnusedDisableDirectives": "error",
@@ -123,7 +124,38 @@
     // needed for side-effect imports: global CSS, test setup, module augmentation.
     "import/no-unassigned-import": "off",
     // unicorn
-    "unicorn/prefer-query-selector": "off"
+    "unicorn/prefer-query-selector": "off",
+    // zod
+    "zod/array-style": "error",
+    "zod/consistent-import": "error", // https://github.com/colinhacks/zod/issues/4433#issuecomment-2921500831
+    "zod/consistent-schema-var-name": "error",
+    "zod/no-any-schema": "error",
+    "zod/no-coerce-boolean": "error",
+    "zod/no-duplicate-schema-methods": "error",
+    "zod/no-empty-custom-schema": "error",
+    "zod/no-native-enum": "error",
+    "zod/no-number-schema-with-finite": "error",
+    "zod/no-number-schema-with-int": "error",
+    "zod/no-number-schema-with-is-finite": "error",
+    "zod/no-number-schema-with-is-int": "error",
+    "zod/no-number-schema-with-safe": "error",
+    "zod/no-number-schema-with-step": "error",
+    // "zod/no-string-schema-with-uuid": "error",
+    "zod/no-optional-and-default-together": "error",
+    "zod/no-promise-schema": "error",
+    "zod/no-schema-with-is-nullable": "error",
+    "zod/no-schema-with-is-optional": "error",
+    "zod/no-throw-in-refine": "error",
+    "zod/prefer-enum-over-literal-union": "error",
+    "zod/prefer-loose-object": "error",
+    "zod/prefer-meta": "error",
+    "zod/prefer-meta-last": "error",
+    "zod/prefer-strict-object": "error",
+    "zod/prefer-top-level-string-formats": "error",
+    "zod/prefer-string-schema-with-trim": "error",
+    "zod/prefer-trim-before-string-length-checks": "error",
+    "zod/require-brand-type-parameter": "error",
+    "zod/require-error-message": "error"
   },
   "ignorePatterns": [
     "__mocks__/**",
