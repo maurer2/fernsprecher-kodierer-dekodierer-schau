@@ -1,13 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/')({ component: Home });
+export const Route = createFileRoute('/')({
+  component: Home,
+});
 
 function Home() {
   return (
     <main>
       <h1>Welcome to TanStack Start</h1>
       <p>
-        Edit <code>src/routes/index.tsx</code> to get started.
+        <a href="/2022-02-01">2022-02-01</a>
       </p>
     </main>
   );
