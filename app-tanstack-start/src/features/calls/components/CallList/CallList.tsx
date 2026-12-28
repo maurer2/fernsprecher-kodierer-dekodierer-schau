@@ -9,6 +9,10 @@ type CallListProps = {
 export function CallList({ date }: CallListProps) {
   const { data: callsForDay } = useSuspenseQuery(callsForDayQueryOptions(date));
 
+  if (callsForDay.length === 0) {
+    return <p>No calls</p>;
+  }
+
   return (
     <ul>
       {callsForDay.map(({ dateTime, codecs }) => (
