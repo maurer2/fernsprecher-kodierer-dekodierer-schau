@@ -1,0 +1,22 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
+
+import { callsForDayQueryOptions } from '#features/calls/callList.functions';
+
+type CallListProps = {
+  date: string;
+};
+
+export function CallList({ date }: CallListProps) {
+  const { data: callsForDay } = useSuspenseQuery(callsForDayQueryOptions(date));
+
+  return (
+    <ul>
+      {callsForDay.map(({ dateTime, codecs }) => (
+        <li key={dateTime}>
+          <time dateTime={dateTime}>{dateTime}</time> (send: {codecs.send ?? 'none'}, receive:{' '}
+          {codecs.receive ?? 'none'})
+        </li>
+      ))}
+    </ul>
+  );
+}

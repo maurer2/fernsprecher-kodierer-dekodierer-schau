@@ -14,7 +14,7 @@
     // "nextjs",
     // "node"
   ],
-  "jsPlugins": ["eslint-plugin-zod"],
+  "jsPlugins": ["@tanstack/eslint-plugin-query", "eslint-plugin-zod"],
   "options": {
     "typeAware": true,
     "reportUnusedDisableDirectives": "error",
@@ -125,6 +125,15 @@
     "import/no-unassigned-import": "off",
     // unicorn
     "unicorn/prefer-query-selector": "off",
+    // tanstack query
+    "@tanstack/query/exhaustive-deps": "error",
+    "@tanstack/query/infinite-query-property-order": "error",
+    "@tanstack/query/mutation-property-order": "error",
+    "@tanstack/query/no-rest-destructuring": "error",
+    "@tanstack/query/no-unstable-deps": "error",
+    // "@tanstack/query/no-void-query-fn": "error", // needs type information, which oxlint does not pass to JS plugins
+    "@tanstack/query/prefer-query-options": "error",
+    "@tanstack/query/stable-query-client": "error",
     // zod
     "zod/array-style": "error",
     "zod/consistent-import": "error", // https://github.com/colinhacks/zod/issues/4433#issuecomment-2921500831
@@ -169,6 +178,14 @@
     // React components and CSS in JS
     {
       "files": ["src/**/*.tsx", "src/**/*.styles.ts"],
+      "rules": {
+        "typescript/explicit-function-return-type": "off",
+        "typescript/explicit-module-boundary-types": "off"
+      }
+    },
+    // server functions and query options, rely on the inferred queryOptions type
+    {
+      "files": ["src/**/*.functions.ts"],
       "rules": {
         "typescript/explicit-function-return-type": "off",
         "typescript/explicit-module-boundary-types": "off"

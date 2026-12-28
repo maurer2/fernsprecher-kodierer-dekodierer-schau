@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -9,7 +9,12 @@ function Home() {
     <main>
       <h1>Welcome to TanStack Start</h1>
       <p>
-        <a href="/2022-02-01">2022-02-01</a>
+        <Link
+          to="/$date"
+          params={{ date: '2022-02-01' }}
+        >
+          2022-02-01
+        </Link>
       </p>
     </main>
   );
