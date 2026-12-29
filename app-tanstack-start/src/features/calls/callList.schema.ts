@@ -10,7 +10,6 @@ const callDetailsSchema = z.strictObject({
   }),
 });
 const callListUncompiledSchema = z.array(callDetailsSchema);
-
 export const callListSchema = z.compile(callListUncompiledSchema);
 
 export type CallDetails = z.output<typeof callDetailsSchema>;

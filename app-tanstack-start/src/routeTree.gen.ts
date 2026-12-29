@@ -10,43 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DateRouteImport } from './routes/$date'
+import { Route as dayDateRouteImport } from './routes/(day)/$date'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DateRoute = DateRouteImport.update({
-  id: '/$date',
+const dayDateRoute = dayDateRouteImport.update({
+  id: '/(day)/$date',
   path: '/$date',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$date': typeof DateRoute
+  '/$date': typeof dayDateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$date': typeof DateRoute
+  '/$date': typeof dayDateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$date': typeof DateRoute
+  '/(day)/$date': typeof dayDateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/$date'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/$date'
-  id: '__root__' | '/' | '/$date'
+  id: '__root__' | '/' | '/(day)/$date'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DateRoute: typeof DateRoute
+  dayDateRoute: typeof dayDateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +58,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$date': {
-      id: '/$date'
+    '/(day)/$date': {
+      id: '/(day)/$date'
       path: '/$date'
       fullPath: '/$date'
-      preLoaderRoute: typeof DateRouteImport
+      preLoaderRoute: typeof dayDateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DateRoute: DateRoute,
+  dayDateRoute: dayDateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

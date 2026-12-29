@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import type { QueryClient } from '@tanstack/react-query';
-import { HeadContent, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
+import { noop, type QueryClient } from '@tanstack/react-query';
+import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
 
 import { DevTools } from '#components/DevTools/DevTools';
+import { callDetailsMapQueryOptions } from '#features/calls/callList.functions';
+import { Navigation } from '#features/calls/components/Navigation/Navigation';
 import appCss from '../styles.css?url';
 
 type RouterContext = {
@@ -30,6 +32,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
     ],
   }),
+  loader: ({ context }) => {
+    // start the request but don't await it, so that the child elements/loaders are rendered right away
+    context.queryClient.query({ ...callDetailsMapQueryOptions, staleTime: 'static' }).catch(noop);
+  },
+  component: Layout,
   shellComponent: RootDocument,
 });
 
@@ -45,5 +52,16 @@ function RootDocument({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function Layout() {
+  return (
+    <>
+      <Navigation />
+      <main>
+        <Outlet />
+      </main>
+    </>
   );
 }
