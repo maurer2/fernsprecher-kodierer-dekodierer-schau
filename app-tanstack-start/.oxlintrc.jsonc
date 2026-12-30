@@ -126,6 +126,7 @@
     "import/no-unassigned-import": "off",
     // unicorn
     "unicorn/prefer-query-selector": "off",
+    "unicorn/explicit-length-check": "off", // prevents !items.length
     // tanstack query
     "@tanstack/query/exhaustive-deps": "error",
     "@tanstack/query/infinite-query-property-order": "error",
