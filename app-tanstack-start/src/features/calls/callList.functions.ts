@@ -24,29 +24,29 @@ const getCalls = createServerFn({ method: 'GET' }).handler(async (): Promise<Cal
   return Map.groupBy(sortedCalls, ({ dateTime }) => dateTime.slice(0, 10)); // YYYY-MM-DD
 });
 
+// used in root to kick off fetch on load
 export const callDetailsMapQueryOptions = queryOptions({
   queryKey: ['callDetailsMap'],
   queryFn: () => getCalls(),
 });
 
+// main content details
 export const callDetailsByDateQueryOptions = (date: string) =>
   queryOptions({
-    queryKey: callDetailsMapQueryOptions.queryKey, // date isn't needed in the key, it's only used for filtering in select, not for fetching
-    queryFn: callDetailsMapQueryOptions.queryFn,
+    ...callDetailsMapQueryOptions, // date isn't needed in the key, it's only used for filtering in select, not for fetching
     select: (callDetailsMap) => callDetailsMap.get(date) ?? [],
   });
 
+// nav items
 export const callDatesQueryOptions = queryOptions({
-  queryKey: callDetailsMapQueryOptions.queryKey,
-  queryFn: callDetailsMapQueryOptions.queryFn,
+  ...callDetailsMapQueryOptions,
   select: (callDetailsMap) => [...callDetailsMap.keys()],
 });
 
-// nav controlls
+// nav controls
 export const nextAndPrevDatesQueryOptions = (date: string | undefined) =>
   queryOptions({
-    queryKey: callDetailsMapQueryOptions.queryKey,
-    queryFn: callDetailsMapQueryOptions.queryFn,
+    ...callDetailsMapQueryOptions,
     select: (callDetailsMap) => {
       if (!date) {
         return {
