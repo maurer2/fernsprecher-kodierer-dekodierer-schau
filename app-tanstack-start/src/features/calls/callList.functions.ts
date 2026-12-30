@@ -41,3 +41,25 @@ export const callDatesQueryOptions = queryOptions({
   queryFn: callDetailsMapQueryOptions.queryFn,
   select: (callDetailsMap) => [...callDetailsMap.keys()],
 });
+
+// nav controlls
+export const nextAndPrevDatesQueryOptions = (date: string | undefined) =>
+  queryOptions({
+    queryKey: callDetailsMapQueryOptions.queryKey,
+    queryFn: callDetailsMapQueryOptions.queryFn,
+    select: (callDetailsMap) => {
+      if (!date) {
+        return {
+          previousDate: undefined,
+          nextDate: undefined,
+        };
+      }
+
+      const datesOldestFirst = [...callDetailsMap.keys()];
+
+      return {
+        previousDate: datesOldestFirst.findLast((callDate) => callDate < date),
+        nextDate: datesOldestFirst.find((callDate) => callDate > date),
+      };
+    },
+  });

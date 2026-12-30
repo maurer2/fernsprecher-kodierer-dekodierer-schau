@@ -3,7 +3,6 @@
   "singleQuote": true,
   "jsxSingleQuote": false,
   "singleAttributePerLine": true,
-  // "svelte": true,
   "sortImports": {
     "customGroups": [
       {
@@ -53,7 +52,6 @@
   //   "preserveWhitespace": false,
   // },
   "ignorePatterns": [
-    // DEVIATION from the template: kept as is, so it stays diffable against the containern template
     ".devcontainer/**",
     "__mocks__/**",
     "coverage/**",

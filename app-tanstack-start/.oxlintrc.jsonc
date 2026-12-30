@@ -68,6 +68,7 @@
     "react/jsx-filename-extension": "off",
     "react/forbid-component-props": "off",
     "react/jsx-no-literals": "off",
+    "react/no-multi-comp": "off", // allow multiple components per file as long as only one is exported
     "react/rules-of-hooks": "error",
     // React Compiler - correctness
     "react/error-boundaries": "error",
