@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 export const visuallyHidden = style({
   '@layer': {
-    components: {
+    helpers: {
       clipPath: 'inset(50%)',
       height: '1px',
       overflow: 'hidden',

@@ -1,10 +1,2 @@
-@layer reset, base, components;
-
+/* layer order is set in routes/__root.tsx in head */
 @import 'modern-normalize' layer(reset);
-
-@layer base {
-  main {
-    width: min(42rem, calc(100% - 2rem));
-    margin: 4rem auto;
-  }
-}

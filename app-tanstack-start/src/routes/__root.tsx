@@ -22,6 +22,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
+        name: 'text-scale', // root font size follows the text size set in the OS
+        content: 'scale',
+      },
+      {
         title: 'TanStack Start Starter',
       },
     ],
@@ -44,6 +48,12 @@ function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <style
+          href="css-layers"
+          precedence="high"
+        >
+          @layer reset, base, components, helpers;
+        </style>
         <HeadContent />
       </head>
       <body>
