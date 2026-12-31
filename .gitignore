@@ -1,3 +1,4 @@
+@@ -1,130 +1,11 @@
 # Logs
 logs
 *.log
@@ -128,3 +129,15 @@ yarn-error.log*
 
 # bundle analyzer
 statistics/
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.tanstack
+.wrangler
+__unconfig*
+todos.json
+.claude

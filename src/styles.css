@@ -1,0 +1,2 @@
+/* layer order is set in routes/__root.tsx in head */
+@import 'modern-normalize' layer(reset);
