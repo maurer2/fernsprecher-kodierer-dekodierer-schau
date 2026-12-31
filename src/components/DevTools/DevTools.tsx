@@ -18,5 +18,13 @@ const plugins: TanStackDevtoolsReactPlugin[] = [
 ];
 
 export function DevTools() {
-  return <TanStackDevtools plugins={plugins} />;
+  return (
+    <TanStackDevtools
+      plugins={plugins}
+      config={{
+        position: 'bottom-right',
+        triggerMode: 'fixed',
+      }}
+    />
+  );
 }
