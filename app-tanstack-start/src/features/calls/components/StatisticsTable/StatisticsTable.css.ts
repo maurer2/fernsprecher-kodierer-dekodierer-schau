@@ -77,6 +77,7 @@ const colourIndicatorBase = style({
   },
 });
 
+// lookup color table for colour by codec
 export const colourIndicator = styleVariants(codecColours, (colour) => [
   colourIndicatorBase,
   { '@layer': { components: { color: colour } } },

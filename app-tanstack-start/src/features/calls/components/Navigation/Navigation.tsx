@@ -15,7 +15,12 @@ export function Navigation() {
       aria-label="Days with calls"
     >
       <div className={styles.home}>
-        <Link to="/">Home</Link>
+        <Link
+          to="/"
+          className={styles.link}
+        >
+          Home
+        </Link>
       </div>
       <div className={styles.list}>
         <Suspense fallback={<CallDateListSkeleton />}>

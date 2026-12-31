@@ -11,7 +11,10 @@ export function CallDateList() {
   return (
     <ul className={styles.list}>
       {dates.map((date) => (
-        <li key={date}>
+        <li
+          key={date}
+          className={styles.listEntry}
+        >
           <Link
             to="/$date"
             params={{ date }}

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 
@@ -8,10 +7,11 @@ import * as styles from './CallDateControls.css';
 
 type CallDateControlLinkProps = {
   date: string | undefined;
-  children: ReactNode;
+  icon: string;
+  label: string;
 };
 
-function CallDateControlLink({ date, children }: CallDateControlLinkProps) {
+function CallDateControlLink({ date, icon, label }: CallDateControlLinkProps) {
   return (
     <Link
       to="/$date"
@@ -19,8 +19,9 @@ function CallDateControlLink({ date, children }: CallDateControlLinkProps) {
       params={{ date: date ?? 'does-not-exist' }}
       disabled={!date} // adds role link, aria-disabled and removes href
       className={styles.link}
+      aria-label={label}
     >
-      {children}
+      <span aria-hidden="true">{icon}</span>
     </Link>
   );
 }
@@ -38,8 +39,16 @@ export function CallDateControls() {
 
   return (
     <div className={styles.links}>
-      <CallDateControlLink date={previousDate}>Previous day</CallDateControlLink>
-      <CallDateControlLink date={nextDate}>Next day</CallDateControlLink>
+      <CallDateControlLink
+        date={previousDate}
+        icon="‹"
+        label="Previous day"
+      />
+      <CallDateControlLink
+        date={nextDate}
+        icon="›"
+        label="Next day"
+      />
     </div>
   );
 }

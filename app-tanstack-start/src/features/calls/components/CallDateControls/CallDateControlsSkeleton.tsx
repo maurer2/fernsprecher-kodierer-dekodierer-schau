@@ -8,8 +8,12 @@ export function CallDateControlsSkeleton() {
       className={styles.links}
       aria-hidden="true"
     >
-      <span className={placeholder}>Previous day</span>
-      <span className={placeholder}>Next day</span>
+      <div className={styles.link}>
+        <span className={placeholder}>‹</span>
+      </div>
+      <div className={styles.link}>
+        <span className={placeholder}>›</span>
+      </div>
     </div>
   );
 }

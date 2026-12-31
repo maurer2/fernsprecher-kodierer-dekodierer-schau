@@ -16,9 +16,11 @@ export function CallDateListSkeleton() {
         {placeholderElements.map((placeholderElement) => (
           <li
             key={placeholderElement}
-            className={styles.link}
+            className={styles.listEntry}
           >
-            <span className={placeholder}>0000-00-00</span>
+            <div className={styles.link}>
+              <span className={placeholder}>0000-00-00</span>
+            </div>
           </li>
         ))}
       </ul>
