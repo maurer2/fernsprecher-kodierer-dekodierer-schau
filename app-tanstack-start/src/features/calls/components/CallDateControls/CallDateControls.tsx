@@ -2,16 +2,16 @@ import type { ReactNode } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 
-import { nextAndPrevDatesQueryOptions } from '#features/calls/callList.functions';
+import { nextAndPrevDatesQueryOptions } from '#features/calls/call-list.functions';
 
-import * as styles from './CallDatesControls.css';
+import * as styles from './CallDateControls.css';
 
-type CallDatesControlLinkProps = {
+type CallDateControlLinkProps = {
   date: string | undefined;
   children: ReactNode;
 };
 
-function CallDatesControlLink({ date, children }: CallDatesControlLinkProps) {
+function CallDateControlLink({ date, children }: CallDateControlLinkProps) {
   return (
     <Link
       to="/$date"
@@ -25,7 +25,7 @@ function CallDatesControlLink({ date, children }: CallDatesControlLinkProps) {
   );
 }
 
-export function CallDatesControls() {
+export function CallDateControls() {
   const activeDate = useParams({
     from: '/(day)/$date',
     shouldThrow: false, // still render nav if there is no date param like on '/'
@@ -38,8 +38,8 @@ export function CallDatesControls() {
 
   return (
     <div className={styles.links}>
-      <CallDatesControlLink date={previousDate}>Previous day</CallDatesControlLink>
-      <CallDatesControlLink date={nextDate}>Next day</CallDatesControlLink>
+      <CallDateControlLink date={previousDate}>Previous day</CallDateControlLink>
+      <CallDateControlLink date={nextDate}>Next day</CallDateControlLink>
     </div>
   );
 }

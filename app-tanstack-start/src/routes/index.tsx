@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Navigate, createFileRoute } from '@tanstack/react-router';
 
-import { callDatesQueryOptions } from '#features/calls/callList.functions';
+import { callDatesQueryOptions } from '#features/calls/call-list.functions';
 
 export const Route = createFileRoute('/')({
   component: Home,

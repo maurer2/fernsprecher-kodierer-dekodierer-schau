@@ -1,11 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 
-import { callDatesQueryOptions } from '#features/calls/callList.functions';
+import { callDatesQueryOptions } from '#features/calls/call-list.functions';
 
-import * as styles from './CallDates.css';
+import * as styles from './CallDateList.css';
 
-export function CallDates() {
+export function CallDateList() {
   const { data: dates } = useSuspenseQuery(callDatesQueryOptions);
 
   return (

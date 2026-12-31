@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
 import { Link } from '@tanstack/react-router';
 
-import { CallDates } from '#features/calls/components/CallDates/CallDates';
-import { CallDatesSkeleton } from '#features/calls/components/CallDates/CallDatesSkeleton';
-import { CallDatesControls } from '#features/calls/components/CallDatesControls/CallDatesControls';
-import { CallDatesControlsSkeleton } from '#features/calls/components/CallDatesControls/CallDatesControlsSkeleton';
+import { CallDateControls } from '#features/calls/components/CallDateControls/CallDateControls';
+import { CallDateControlsSkeleton } from '#features/calls/components/CallDateControls/CallDateControlsSkeleton';
+import { CallDateList } from '#features/calls/components/CallDateList/CallDateList';
+import { CallDateListSkeleton } from '#features/calls/components/CallDateList/CallDateListSkeleton';
 
 import * as styles from './Navigation.css';
 
@@ -18,25 +18,13 @@ export function Navigation() {
         <Link to="/">Home</Link>
       </div>
       <div className={styles.list}>
-        <Suspense
-          fallback={
-            <>
-              <CallDatesSkeleton />
-            </>
-          }
-        >
-          <CallDates />
+        <Suspense fallback={<CallDateListSkeleton />}>
+          <CallDateList />
         </Suspense>
       </div>
       <div className={styles.controls}>
-        <Suspense
-          fallback={
-            <>
-              <CallDatesControlsSkeleton />
-            </>
-          }
-        >
-          <CallDatesControls />
+        <Suspense fallback={<CallDateControlsSkeleton />}>
+          <CallDateControls />
         </Suspense>
       </div>
     </nav>

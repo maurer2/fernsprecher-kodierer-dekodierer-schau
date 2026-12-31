@@ -1,8 +1,8 @@
 import { placeholder } from '#styles/skeleton.css';
 
-import * as styles from './CallDatesControls.css';
+import * as styles from './CallDateControls.css';
 
-export function CallDatesControlsSkeleton() {
+export function CallDateControlsSkeleton() {
   return (
     <div
       className={styles.links}

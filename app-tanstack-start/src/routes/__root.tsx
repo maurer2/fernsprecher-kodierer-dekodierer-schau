@@ -3,7 +3,7 @@ import { noop, type QueryClient } from '@tanstack/react-query';
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
 
 import { DevTools } from '#components/DevTools/DevTools';
-import { callDetailsMapQueryOptions } from '#features/calls/callList.functions';
+import { callDetailsMapQueryOptions } from '#features/calls/call-list.functions';
 import { Navigation } from '#features/calls/components/Navigation/Navigation';
 import appCss from '../styles.css?url';
 

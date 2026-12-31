@@ -1,8 +1,14 @@
-import { Suspense } from 'react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import * as z from 'zod';
 
-import { CallList } from '#features/calls/components/CallList/CallList';
+import { callDetailsByDateQueryOptions } from '#features/calls/call-list.functions';
+import { getStatistics } from '#features/calls/codec-statistics';
+import { PieChart } from '#features/calls/components/PieChart/PieChart';
+import { StatisticsTable } from '#features/calls/components/StatisticsTable/StatisticsTable';
+import { placeholder } from '#styles/skeleton.css';
+
+import * as styles from './-day.css';
 
 const dateParamSchema = z.iso.date(); // YYYY-MM-DD
 
@@ -13,19 +19,76 @@ export const Route = createFileRoute('/(day)/$date')({
     }
   },
   component: Day,
+  pendingComponent: DayPending, // suspense boundary
 });
 
-function Day() {
+type DayHeadingProps = {
+  isPending?: boolean;
+};
+
+function DayHeading({ isPending = false }: DayHeadingProps) {
   const { date } = Route.useParams();
 
   return (
+    <h1>
+      Call statistics for{' '}
+      <time
+        dateTime={date}
+        // fake placeholder
+        className={isPending ? placeholder : undefined}
+      >
+        {date}
+      </time>
+    </h1>
+  );
+}
+
+function DayPending() {
+  return (
     <>
-      <h2>
-        Calls for day <time dateTime={date}>{date}</time>
-      </h2>
-      <Suspense fallback={<p>Loading calls</p>}>
-        <CallList date={date} />
-      </Suspense>
+      <DayHeading isPending />
+      <p>Loading calls</p>
+    </>
+  );
+}
+
+function Day() {
+  const { date } = Route.useParams();
+  const { data: callDetailsForDay } = useSuspenseQuery(callDetailsByDateQueryOptions(date));
+
+  if (!callDetailsForDay.length) {
+    return (
+      <>
+        <DayHeading />
+        <p>No calls</p>
+      </>
+    );
+  }
+
+  const [numberOfReceiveCodecs, statisticsReceiveCodecs] = getStatistics(
+    callDetailsForDay,
+    ({ codecs }) => codecs.receive,
+  );
+  const [numberOfSendCodecs, statisticsSendCodecs] = getStatistics(
+    callDetailsForDay,
+    ({ codecs }) => codecs.send,
+  );
+
+  return (
+    <>
+      <DayHeading />
+
+      <h2>Receive codecs ({numberOfReceiveCodecs})</h2>
+      <section className={styles.section}>
+        <StatisticsTable codecStatistics={statisticsReceiveCodecs} />
+        <PieChart codecStatistics={statisticsReceiveCodecs} />
+      </section>
+
+      <h2>Sent codecs ({numberOfSendCodecs})</h2>
+      <section className={styles.section}>
+        <StatisticsTable codecStatistics={statisticsSendCodecs} />
+        <PieChart codecStatistics={statisticsSendCodecs} />
+      </section>
     </>
   );
 }

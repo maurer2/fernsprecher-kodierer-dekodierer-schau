@@ -5,7 +5,7 @@ import * as z from 'zod';
 
 import calls from '#data/dummy.json';
 
-import { callListSchema, type CallDetailsMap } from './callList.schema';
+import { callListSchema, type CallDetailsMap } from './call-list.schema';
 
 // todo: wire up playwright
 const getCalls = createServerFn({ method: 'GET' }).handler(async (): Promise<CallDetailsMap> => {
