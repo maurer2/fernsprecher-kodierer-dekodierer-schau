@@ -32,10 +32,21 @@ export const cell = style({
       padding: '0.5rem',
       borderInlineStart: border,
       borderBlockEnd: border,
-      fontVariantNumeric: 'tabular-nums',
     },
   },
 });
+
+export const cellNumeric = style([
+  cell,
+  {
+    '@layer': {
+      components: {
+        textAlign: 'end',
+        fontVariantNumeric: 'tabular-nums',
+      },
+    },
+  },
+]);
 
 export const cellHead = style([
   cell,
@@ -51,13 +62,12 @@ export const cellHead = style([
 ]);
 
 export const cellFoot = style([
-  cell,
+  cellNumeric,
   {
     '@layer': {
       components: {
         gridColumn: 'span 2',
         fontWeight: 'bold',
-        textAlign: 'end',
       },
     },
   },

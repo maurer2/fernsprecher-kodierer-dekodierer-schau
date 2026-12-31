@@ -5,29 +5,10 @@ import * as styles from './StatisticsTable.css';
 
 type StatisticsTableProps = {
   codecStatistics: CodecStatistics[];
-};
-type DigitsCounts = {
-  percentage: number[];
-  count: number[];
+  numberOfCodecs: number;
 };
 
-export function StatisticsTable({ codecStatistics }: StatisticsTableProps) {
-  // todo: simplify
-  const numberOfDigits: DigitsCounts = codecStatistics.reduce(
-    (total, current) => {
-      const countDigits = current[2].toString().length;
-      total.count = total.count.concat(countDigits);
-
-      return total;
-    },
-    {
-      percentage: [] as DigitsCounts['percentage'],
-      count: [] as DigitsCounts['count'],
-    },
-  );
-  const numberOfEntriesTotal = codecStatistics.reduce((total, current) => total + current[2], 0);
-  const numberOfDigitsForCount = Math.max(...numberOfDigits.count);
-
+export function StatisticsTable({ codecStatistics, numberOfCodecs }: StatisticsTableProps) {
   return (
     <table className={styles.table}>
       <thead className={styles.ignoredTableElement}>
@@ -65,8 +46,8 @@ export function StatisticsTable({ codecStatistics }: StatisticsTableProps) {
             className={styles.ignoredTableElement}
           >
             <td className={styles.cell}>{name}</td>
-            <td className={styles.cell}>{percentage.toFixed(2)}%</td>
-            <td className={styles.cell}>{String(count).padStart(numberOfDigitsForCount, '0')}</td>
+            <td className={styles.cellNumeric}>{percentage.toFixed(2)}%</td>
+            <td className={styles.cellNumeric}>{count}</td>
             <td className={styles.cell}>
               <span
                 aria-hidden="true"
@@ -85,7 +66,7 @@ export function StatisticsTable({ codecStatistics }: StatisticsTableProps) {
           >
             Total
           </td>
-          <td className={styles.cellFoot}>{numberOfEntriesTotal}</td>
+          <td className={styles.cellFoot}>{numberOfCodecs}</td>
         </tr>
       </tfoot>
     </table>
