@@ -31,6 +31,8 @@ export const link = style([
 
         selectors: {
           '&[aria-current="page"]': {
+            // set scroll position on load to current element -> not supported in FF and Safari
+            scrollInitialTarget: 'nearest',
             background: vars.colour.maniacMansion,
           },
 

@@ -6,4 +6,4 @@
 - [ ] Refactor scraper
 - [ ] Modernize CSS
 - [ ] Add proper skeleton loaders
-- [ ] Add scroll into view in nav
+- [x] Add scroll into view in nav

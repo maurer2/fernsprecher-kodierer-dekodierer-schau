@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Link, useParams } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 
 import { nextAndPrevDatesQueryOptions } from '#features/calls/call-list.functions';
 
@@ -9,6 +9,9 @@ type CallDateControlLinkProps = {
   date: string | undefined;
   icon: string;
   label: string;
+};
+type CallDateControlsProps = {
+  activeDate: string | undefined; // instead of activeDate? to force setting the prop
 };
 
 function CallDateControlLink({ date, icon, label }: CallDateControlLinkProps) {
@@ -26,13 +29,7 @@ function CallDateControlLink({ date, icon, label }: CallDateControlLinkProps) {
   );
 }
 
-export function CallDateControls() {
-  const activeDate = useParams({
-    from: '/(day)/$date',
-    shouldThrow: false, // still render nav if there is no date param like on '/'
-    select: ({ date }) => date,
-  });
-
+export function CallDateControls({ activeDate }: CallDateControlsProps) {
   const {
     data: { previousDate, nextDate },
   } = useSuspenseQuery(nextAndPrevDatesQueryOptions(activeDate));

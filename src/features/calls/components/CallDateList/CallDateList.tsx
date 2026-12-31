@@ -5,7 +5,26 @@ import { callDatesQueryOptions } from '#features/calls/call-list.functions';
 
 import * as styles from './CallDateList.css';
 
-export function CallDateList() {
+type CallDateListProps = {
+  activeDate: string | undefined;
+};
+
+function scrollIntoView(element: HTMLAnchorElement) {
+  // can't move outside as matchMedia is not available on the server
+  const isPreferingReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const currentFrame = requestAnimationFrame(() => {
+    element.scrollIntoView({
+      inline: 'nearest',
+      behavior: isPreferingReducedMotion ? 'instant' : 'smooth',
+    });
+  });
+
+  return () => {
+    cancelAnimationFrame(currentFrame);
+  };
+}
+
+export function CallDateList({ activeDate }: CallDateListProps) {
   const { data: dates } = useSuspenseQuery(callDatesQueryOptions);
 
   return (
@@ -16,6 +35,7 @@ export function CallDateList() {
           className={styles.listEntry}
         >
           <Link
+            ref={date === activeDate ? scrollIntoView : null}
             to="/$date"
             params={{ date }}
             className={styles.link}

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Link } from '@tanstack/react-router';
+import { Link, useParams } from '@tanstack/react-router';
 
 import { CallDateControls } from '#features/calls/components/CallDateControls/CallDateControls';
 import { CallDateControlsSkeleton } from '#features/calls/components/CallDateControls/CallDateControlsSkeleton';
@@ -9,6 +9,12 @@ import { CallDateListSkeleton } from '#features/calls/components/CallDateList/Ca
 import * as styles from './Navigation.css';
 
 export function Navigation() {
+  const activeDate = useParams({
+    from: '/(day)/$date',
+    shouldThrow: false, // still render nav if there is no date param like on '/'
+    select: ({ date }) => date,
+  });
+
   return (
     <nav
       className={styles.navigation}
@@ -24,12 +30,12 @@ export function Navigation() {
       </div>
       <div className={styles.list}>
         <Suspense fallback={<CallDateListSkeleton />}>
-          <CallDateList />
+          <CallDateList activeDate={activeDate} />
         </Suspense>
       </div>
       <div className={styles.controls}>
         <Suspense fallback={<CallDateControlsSkeleton />}>
-          <CallDateControls />
+          <CallDateControls activeDate={activeDate} />
         </Suspense>
       </div>
     </nav>
