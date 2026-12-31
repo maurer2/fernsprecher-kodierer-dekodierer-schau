@@ -47,7 +47,6 @@ function DayPending() {
   return (
     <>
       <DayHeading isPending />
-      <p>Loading calls</p>
     </>
   );
 }
@@ -80,14 +79,22 @@ function Day() {
 
       <h2>Receive codecs ({numberOfReceiveCodecs})</h2>
       <section className={styles.section}>
-        <StatisticsTable codecStatistics={statisticsReceiveCodecs} />
-        <PieChart codecStatistics={statisticsReceiveCodecs} />
+        <div className={styles.table}>
+          <StatisticsTable codecStatistics={statisticsReceiveCodecs} />
+        </div>
+        <div className={styles.chart}>
+          <PieChart codecStatistics={statisticsReceiveCodecs} />
+        </div>
       </section>
 
       <h2>Sent codecs ({numberOfSendCodecs})</h2>
       <section className={styles.section}>
-        <StatisticsTable codecStatistics={statisticsSendCodecs} />
-        <PieChart codecStatistics={statisticsSendCodecs} />
+        <div className={styles.table}>
+          <StatisticsTable codecStatistics={statisticsSendCodecs} />
+        </div>
+        <div className={styles.chart}>
+          <PieChart codecStatistics={statisticsSendCodecs} />
+        </div>
       </section>
     </>
   );

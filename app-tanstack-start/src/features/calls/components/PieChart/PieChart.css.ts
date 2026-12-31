@@ -1,12 +1,14 @@
 import { style } from '@vanilla-extract/css';
 
+import { vars } from '#styles/theme.css';
+
 export const pieChart = style({
   '@layer': {
     components: {
-      inlineSize: '250px',
+      inlineSize: vars.width.pieChart,
       maxInlineSize: '100%',
-      aspectRatio: '1',
       margin: 'auto',
+      aspectRatio: '1',
       borderRadius: '50%',
     },
   },

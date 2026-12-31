@@ -13,6 +13,7 @@ export const vars = createGlobalTheme(':root', {
     gray: 'oklch(81.72% 0 0)',
   },
   width: {
-    contentMaxWidth: '50rem', // temp
+    content: '100ch',
+    pieChart: '20ch',
   },
 });

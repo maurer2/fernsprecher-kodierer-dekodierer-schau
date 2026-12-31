@@ -7,6 +7,8 @@ import { callDetailsMapQueryOptions } from '#features/calls/call-list.functions'
 import { Navigation } from '#features/calls/components/Navigation/Navigation';
 import appCss from '../styles.css?url';
 
+import * as styles from './-root.css';
+
 type RouterContext = {
   queryClient: QueryClient;
 };
@@ -69,7 +71,7 @@ function Layout() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className={styles.main}>
         <Outlet />
       </main>
     </>
