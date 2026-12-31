@@ -5,7 +5,7 @@ import { callDatesQueryOptions } from '#features/calls/call-list.functions';
 
 export const Route = createFileRoute('/')({
   component: Home,
-  pendingComponent: () => <p>Skeleton Home</p>,
+  pendingComponent: () => <p>Loading</p>,
 });
 
 function Home() {
