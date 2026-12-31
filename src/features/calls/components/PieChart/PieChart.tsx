@@ -1,4 +1,4 @@
-import type * as CSS from 'csstype';
+import type { CSSProperties } from 'react';
 
 import { codecColours } from '#features/calls/codec-colours';
 import type { CodecStatistics } from '#features/calls/codec-statistics';
@@ -9,32 +9,21 @@ import * as styles from './PieChart.css';
 type PieChartProps = {
   codecStatistics: CodecStatistics[];
 };
-type ColourGradientSection = `${CSS.Property.Color} ${string}% ${string}%`;
+type ColourGradientSection = `${CSSProperties['color']} ${string}% ${string}%`;
 
 export function PieChart({ codecStatistics }: PieChartProps) {
-  const gradientSections = codecStatistics
-    .filter(([, percentage]) => percentage !== 0)
-    .reduce(
-      (total, current, _, arr) => {
-        const isLastSection = current === arr.at(-1);
-        const colour = codecColours[current[0]];
-        const endValue = isLastSection ? 100 : total.startValue + current[1];
+  const usedCodecs = codecStatistics.filter(([, percentage]) => percentage > 0);
+  const gradientSections: ColourGradientSection[] = [];
+  let endValue = 0;
 
-        const section: ColourGradientSection = `${colour} ${total.startValue.toFixed(5)}% ${endValue.toFixed(5)}%`;
+  for (const [name, percentage] of usedCodecs) {
+    endValue = endValue + percentage;
 
-        const newTotal = {
-          startValue: total.startValue + current[1],
-          sections: total.sections.concat(section),
-        };
+    // each section starts at 0% and the browser automatically moves it to the end of the previous section
+    gradientSections.push(`${codecColours[name]} 0% ${endValue.toFixed(5)}%`);
+  }
 
-        return newTotal;
-      },
-      {
-        startValue: 0,
-        sections: [] as ColourGradientSection[],
-      },
-    );
-  const gradientSectionsString = gradientSections.sections.join(', ');
+  const gradientSectionsString = gradientSections.join(', ');
 
   return (
     <div
