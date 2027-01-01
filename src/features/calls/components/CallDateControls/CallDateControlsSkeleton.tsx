@@ -1,3 +1,4 @@
+import { chevron } from '#styles/chevron.css';
 import { placeholder } from '#styles/skeleton.css';
 
 import * as styles from './CallDateControls.css';
@@ -9,10 +10,14 @@ export function CallDateControlsSkeleton() {
       aria-hidden="true"
     >
       <div className={styles.link}>
-        <span className={placeholder}>‹</span>
+        <div className={placeholder}>
+          <div className={chevron.left} />
+        </div>
       </div>
       <div className={styles.link}>
-        <span className={placeholder}>›</span>
+        <div className={placeholder}>
+          <div className={chevron.right} />
+        </div>
       </div>
     </div>
   );

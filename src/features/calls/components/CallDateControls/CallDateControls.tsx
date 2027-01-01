@@ -2,12 +2,15 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 
 import { nextAndPrevDatesQueryOptions } from '#features/calls/call-list.functions';
+import { chevron } from '#styles/chevron.css';
 
 import * as styles from './CallDateControls.css';
 
+type ChevronIcons = keyof typeof chevron;
+
 type CallDateControlLinkProps = {
   date: string | undefined;
-  icon: string;
+  icon: ChevronIcons;
   label: string;
 };
 type CallDateControlsProps = {
@@ -24,7 +27,10 @@ function CallDateControlLink({ date, icon, label }: CallDateControlLinkProps) {
       className={styles.link}
       aria-label={label}
     >
-      <span aria-hidden="true">{icon}</span>
+      <span
+        aria-hidden="true"
+        className={chevron[icon]}
+      />
     </Link>
   );
 }
@@ -38,12 +44,12 @@ export function CallDateControls({ activeDate }: CallDateControlsProps) {
     <div className={styles.links}>
       <CallDateControlLink
         date={previousDate}
-        icon="‹"
+        icon="left"
         label="Previous day"
       />
       <CallDateControlLink
         date={nextDate}
-        icon="›"
+        icon="right"
         label="Next day"
       />
     </div>
