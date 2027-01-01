@@ -1,4 +1,4 @@
-import { codecSchema, type CallDetails, type Codec } from '#features/calls/call-list.schema';
+import { codecSchema, type CallDetails, type Codec } from '#shared/call-list.schema';
 
 export type CodecStatistics = [name: Codec, percentage: number, count: number];
 

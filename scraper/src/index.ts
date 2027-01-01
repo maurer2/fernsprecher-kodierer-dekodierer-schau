@@ -1,8 +1,7 @@
 import dotenv from 'dotenv';
 
-import scrapePage from './scrape.ts';
-import parsePageData from './parse.ts';
 import dumpJSON from './dump.ts';
+import scrapePage from './scrape.ts';
 
 dotenv.config({ quiet: true });
 
@@ -11,21 +10,13 @@ dotenv.config({ quiet: true });
   const url = process.env.URL;
 
   if (!password || !url) {
+    console.error('Password or URL missing');
     process.exit(1);
   }
 
   try {
-    const pageDataStringified = await scrapePage(url, password);
-
-    const parsedValues = await parsePageData(pageDataStringified);
-    if (parsedValues instanceof Error) {
-      throw new Error(parsedValues.message);
-    }
-
-    const dumpedJSON = await dumpJSON(parsedValues, 'scraped-entries.json');
-    if (dumpedJSON instanceof Error) {
-      throw new Error(dumpedJSON.message);
-    }
+    const scrapedCalls = await scrapePage(url, password);
+    await dumpJSON(scrapedCalls, 'scraped-calls.json', 'dist/json');
 
     process.exit(0);
   } catch (error) {

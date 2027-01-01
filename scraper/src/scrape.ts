@@ -1,15 +1,13 @@
 import { promises as fs2 } from 'node:fs';
+import { chromium, type Browser } from 'playwright';
 
-import { chromium } from 'playwright';
-import type { Browser } from 'playwright';
-import type { CallListSchemaStringified } from '../types/scraper.ts';
+import type { CallDetails } from '#shared/call-list.schema.ts';
+
+import { scrapedCallListSchema, type ScrapedCall } from './call.schema.ts';
 
 const screenshotsPath = 'dist/screenshots';
 
-export default async function scrapePage(
-  url: string,
-  password: string
-): Promise<CallListSchemaStringified> {
+export default async function scrapePage(url: string, password: string): Promise<CallDetails[]> {
   // step 1 - setup
   const browser: Browser = await chromium.launch();
 
@@ -62,7 +60,7 @@ export default async function scrapePage(
 
     // step 5 - extract values as strings
     try {
-      const callListTableRowContent: CallListSchemaStringified = await page.evaluate(() => {
+      const callListTableRowContent = await page.evaluate(() => {
         const rows = Array.from(document.querySelectorAll('#uiListOfAllCalls tr'));
 
         const dateTimeCodecsList = rows.flatMap((row) => {
@@ -72,7 +70,7 @@ export default async function scrapePage(
 
           const { 0: dateTimeElement, 2: codecsElement } = row.children;
           const codecs = Array.from(codecsElement.children).filter((element) =>
-            element.classList.contains('LedDesc')
+            element.classList.contains('LedDesc'),
           );
 
           if (codecs.length !== 2) {
@@ -89,7 +87,7 @@ export default async function scrapePage(
                 send: codecSend?.textContent,
                 receive: codecReceive?.textContent,
               },
-            } satisfies CallListSchemaStringified[number],
+            } satisfies ScrapedCall,
           ];
         });
 
@@ -98,7 +96,7 @@ export default async function scrapePage(
 
       console.log(`Extracted ${callListTableRowContent.length} entries`);
 
-      return callListTableRowContent;
+      return scrapedCallListSchema.parse(callListTableRowContent);
     } catch (error) {
       throw new Error('Could not read the call list', { cause: error });
     }

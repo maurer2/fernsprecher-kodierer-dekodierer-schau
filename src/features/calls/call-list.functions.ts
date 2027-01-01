@@ -4,8 +4,7 @@ import { setTimeout as setTimeoutAsync } from 'node:timers/promises';
 import * as z from 'zod';
 
 import calls from '#data/dummy.json';
-
-import { callListSchema, type CallDetailsMap } from './call-list.schema';
+import { callListSchema, type CallDetailsMap } from '#shared/call-list.schema';
 
 // todo: wire up playwright
 const getCalls = createServerFn({ method: 'GET' }).handler(async (): Promise<CallDetailsMap> => {

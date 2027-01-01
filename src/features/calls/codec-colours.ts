@@ -1,4 +1,4 @@
-import type { Codec } from '#features/calls/call-list.schema';
+import type { Codec } from '#shared/call-list.schema';
 import { vars } from '#styles/theme.css';
 
 export const codecColours = {

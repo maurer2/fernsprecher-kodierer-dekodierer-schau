@@ -1,14 +1,12 @@
 import { promises as fs2 } from 'node:fs';
 
-import { callListSchema } from '../schema/callList.ts';
-import type { CallListSchema } from '../types/scraper.ts';
-
-const filePath = 'dist/json';
+import { callListSchema, type CallDetails } from '#shared/call-list.schema.ts';
 
 export default async function dumpJSON(
-  payload: CallListSchema,
-  fileName: string
-): Promise<string | Error> {
+  payload: CallDetails[],
+  fileName: string,
+  filePath: string,
+): Promise<string> {
   if (!callListSchema.safeParse(payload).success) {
     console.log(callListSchema.safeParse(payload));
     throw new Error('Invalid format for scraped values');
