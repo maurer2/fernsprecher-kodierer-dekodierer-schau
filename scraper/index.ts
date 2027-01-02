@@ -1,9 +1,7 @@
-import dotenv from 'dotenv';
-
 import dumpJSON from './dump.ts';
 import scrapePage from './scrape.ts';
 
-dotenv.config({ quiet: true });
+process.loadEnvFile();
 
 (async () => {
   const password = process.env.PASSWORD;
